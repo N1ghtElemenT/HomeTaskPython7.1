@@ -1,0 +1,70 @@
+{% extends 'layout.html' %}
+
+{% block title %}Реєстрація покупця{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Реєстрація в інтернет-магазині</h2>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <div class="mb-3">
+            {{ form.first_name.label_tag }}
+            {{ form.first_name }}
+            <div class="text-danger">{{ form.first_name.errors }}</div>
+        </div>
+
+        <div class="mb-3">
+            {{ form.last_name.label_tag }}
+            {{ form.last_name }}
+            <div class="text-danger">{{ form.last_name.errors }}</div>
+        </div>
+
+        <div class="mb-3">
+            {{ form.age.label_tag }}
+            {{ form.age }}
+            <div class="text-danger">{{ form.age.errors }}</div>
+        </div>
+
+        <div class="mb-3">
+            {{ form.email.label_tag }}
+            {{ form.email }}
+            <div class="text-danger">{{ form.email.errors }}</div>
+        </div>
+
+        <div class="mb-3">
+            {{ form.gender.label_tag }}
+            {{ form.gender }}
+            <div class="text-danger">{{ form.gender.errors }}</div>
+        </div>
+
+        <div class="mb-3">
+            {{ form.address.label_tag }}
+            {{ form.address }}
+            <div class="text-danger">{{ form.address.errors }}</div>
+        </div>
+
+        <div class="form-check mb-3">
+            {{ form.subscribe }}
+            {{ form.subscribe.label_tag }}
+            <div class="text-danger">{{ form.subscribe.errors }}</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Відправити</button>
+    </form>
+</div>
+
+{% if registered %}
+<div class="card mt-4">
+    <h3>Введені дані</h3>
+    <p><strong>Ім'я:</strong> {{ result.first_name }}</p>
+    <p><strong>Прізвище:</strong> {{ result.last_name }}</p>
+    <p><strong>Вік:</strong> {{ result.age }}</p>
+    <p><strong>Email:</strong> {{ result.email }}</p>
+    <p><strong>Стать:</strong> {{ result.gender_display }}</p>
+    <p><strong>Адреса доставки:</strong> {{ result.address }}</p>
+    <p><strong>Підписка на новини:</strong> {{ result.subscribe_display }}</p>
+</div>
+{% endif %}
+{% endblock %}

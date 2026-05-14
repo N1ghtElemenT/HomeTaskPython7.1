@@ -1,0 +1,17 @@
+{% extends 'layout.html' %}
+
+{% block title %}Текст пісні{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Рядок пісні</h2>
+    <p><strong>Мова:</strong> {{ language_name }}</p>
+    <p class="lead">{{ line }}</p>
+    <div style="margin-top: 20px;">
+        <a href="/">Англійська</a> |
+        <a href="/fr/">Французька</a> |
+        <a href="/de/">Німецька</a> |
+        <a href="/es/">Іспанська</a>
+    </div>
+</div>
+{% endblock %}

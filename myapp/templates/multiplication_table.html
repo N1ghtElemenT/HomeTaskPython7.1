@@ -1,0 +1,29 @@
+{% extends 'layout.html' %}
+
+{% block title %}Таблиця множення{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Таблиця множення від 1 до 10</h2>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>×</th>
+                {% for column in columns %}
+                <th>{{ column }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in table %}
+            <tr>
+                <th>{{ row.0.multiplier }}</th>
+                {% for cell in row %}
+                <td>{{ cell.product }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

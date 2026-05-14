@@ -1,0 +1,12 @@
+{% extends 'layout.html' %}
+
+{% block title %}День програміста{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>День програміста</h2>
+    <p>Рік: {{ year }}</p>
+    <p>256-й день року: <strong>{{ programmer_date }}</strong></p>
+    <p>День тижня: <strong>{{ programmer_weekday }}</strong></p>
+</div>
+{% endblock %}

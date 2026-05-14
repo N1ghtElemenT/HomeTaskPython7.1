@@ -1,0 +1,161 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}Головна{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Головна сторінка</h2>
+
+    <img src="{% static 'myapp/images/tech_test_img.jpg' %}" alt="Головне зображення" class="home-image" style="max-width: 100%; height: auto; display: block; margin: 0 auto 20px;">
+
+    <p><strong>Місто:</strong> {{ city }}</p>
+    <p><strong>Рік:</strong> {{ year }}</p>
+
+    <h3>Вулиці:</h3>
+    <ul>
+        {% for str in streets %}
+        <li>{{ str }}</li>
+        {% endfor %}
+    </ul>
+
+
+    {% comment %} <h3>Форма введення даних:</h3>
+    <form method="GET" action="/" style="display: flex; flex-direction: column; gap: 10px; max-width: 300px;">
+        <div>
+            <label for="name">Ім'я:</label>
+            <input type="text" id="name" name="name" value="{{ name|default:'' }}" placeholder="Введіть ім'я">
+        </div>
+        <div>
+            <label for="age">Вік:</label>
+            <input type="number" id="age" name="age" value="{{ age|default:'' }}" placeholder="Введіть вік">
+        </div>
+        <button type="submit" style="padding: 8px; background-color: #222; color: white; border: none; border-radius: 5px; cursor: pointer;">Відправити</button>
+    </form> {% endcomment %}
+
+    {% if name or age %}
+    <hr>
+    <h3>Результати:</h3>
+    {% if name %}
+    <p><strong>Ім'я:</strong> {{ name }}</p>
+    {% endif %}
+    {% if age %}
+    <p><strong>Вік:</strong> {{ age }}</p>
+    {% endif %}
+    {% endif %}
+
+    <hr>
+
+    <div class = "card">
+        {% if data %} {% for post in data %}
+            <p>{{ post.id }}: {{ post.title }}</p>
+            <p>{{ post.message }}</p>
+
+        {% endfor %}{% endif %}
+    </div>
+
+    <hr>
+    <div class="card">
+        <h3>Контакти:</h3>
+        {% if contacts %}
+            {% for contact in contacts %}
+                <p>
+                    <strong>Name:</strong> {{ contact.first_name }}
+                    <strong>Surname:</strong> {{ contact.last_name }}
+                    <strong>Email:</strong> {{ contact.email }}
+                    <strong>Phone:</strong> {{ contact.phone }}
+                    <strong>Notes:</strong> {{ contact.notes }}
+                </p>
+                <hr>
+            {% endfor %}
+        {% else %}
+            <p>Контактів немає</p>
+        {% endif %}
+    </div>
+
+    <hr>
+
+    {% comment %} <div class = "card">
+        <table class = "table" >
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if data%} {% for post in data %}
+                    <tr class = "table-success">
+                        <th scope="row">{{ post.id }}</th>
+                        <td>{{ post.title }}</td>
+                    </tr>
+                {% endfor %}{% endif %}
+            </tbody>
+        </table>
+    </div> {% endcomment %}
+
+    <div class="card">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Message</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+                {% for post in data %}
+                <tr id="row-{{ post.id }}" class="table-success">
+                    <th scope="row">{{ post.id }}</th>
+                    <td>{{ post.title }}</td>
+                    <td>{{ post.message }}</td>
+                    <td>
+                        <button
+                            onclick="deletePost({{ post.id }})"
+                            style="
+                                background:grey;
+                                color:white;
+                                border:none;
+                                padding:5px 10px;
+                                border-radius:5px;
+                                cursor:pointer;
+                            "
+                        >
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <hr>
+
+    <h3>Форма зворотнього зв'язку:</h3>
+    {% if feedback_sent %}
+    <div style="background-color: #d4edda; color: #155724; padding: 10px; border-radius: 5px; margin-bottom: 20px;">
+        <strong>Дякуємо!</strong> Ваше повідомлення було успішно відправлено.
+    </div>
+    {% endif %}
+    <form id="form" method="POST" action="/" style="display: flex; flex-direction: column; gap: 10px; max-width: 500px;">
+        {% csrf_token %}
+        <div>
+            <label for="login">Login користувача:</label>
+            <input type="text" id="login" name="login" required placeholder="Введіть ваш login">
+        </div>
+        <div>
+            <label for="title">Заголовок повідомлення:</label>
+            <input type="text" id="title" name="title" required placeholder="Введіть заголовок">
+        </div>
+        <div>
+            <label for="message">Повідомлення:</label>
+            <textarea id="message" name="message" required rows="4" placeholder="Введіть ваше повідомлення"></textarea>
+        </div>
+        <button type="submit" style="padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer;">Send</button>
+    </form>
+</div>
+
+<script src="{% static 'myapp/js/style.js' %}"></script>
+<script src="{% static 'myapp/js/form.js' %}"></script>
+{% endblock %}

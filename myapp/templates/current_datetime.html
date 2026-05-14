@@ -1,0 +1,12 @@
+{% extends 'layout.html' %}
+
+{% block title %}Поточна дата та час{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Поточна дата та час</h2>
+    <p><strong>Дата:</strong> {{ current_date }}</p>
+    <p><strong>Час:</strong> {{ current_time }}</p>
+    <p><strong>Повна дата/час:</strong> {{ current_datetime }}</p>
+</div>
+{% endblock %}

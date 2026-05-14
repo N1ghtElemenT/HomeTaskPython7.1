@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Tech Blog{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/styles.css' %}">
+    {% block extra_head %}{% endblock %}
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+        }
+
+        header {
+            background-color: #222;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #ddd;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #fff;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin: 20px auto;
+            max-width: 900px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background: #222;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>{% block header_title %}Tech Blog{% endblock %}</h1>
+    <nav>
+        {% block nav_links %}
+            <a href="/home/">Головна</a>
+            <a href="/">Рядок пісні</a>
+            <a href="/de/">DE</a>
+            <a href="/fr/">FR</a>
+            <a href="/es/">ES</a>
+            <a href="/contacts/">Контакти</a>
+            <a href="/about/1/">Про нас</a>
+            <a href="/day/">День</a>
+            <a href="/quote/">Цитата</a>
+            <a href="/register/">Реєстрація</a>
+            <a href="/current-datetime/">Дата і час</a>
+            <a href="/multiplication-table/">Таблиця множення</a>
+            <a href="/programmer-day/">День програміста</a>
+        {% endblock %}
+    </nav>
+</header>
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+<footer>
+    {% block footer_text %}
+        <p>© 2026 Tech Blog</p>
+    {% endblock %}
+</footer>
+<script src="{% static 'myapp/js/bootstrap.bundle.min.js' %}"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>
